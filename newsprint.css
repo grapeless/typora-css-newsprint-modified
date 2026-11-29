@@ -46,6 +46,7 @@
 	--bg-color: #f3f2ee;
 	--text-color: #1f0909;
 	--mono-font-family: "Maple Mono NF CN Light", "JetBrains Mono", monospace;
+	--mermaid-font-family: var(--mono-font-family);
 	--control-text-color: #444;
 	--rawblock-edit-panel-bd: #e5e5e5;
 	--code-bg-color: #e9e7e1;
@@ -220,6 +221,10 @@ ol {
 	position: relative;
 	list-style: none;
 	padding-left: 4ch;
+}
+
+#write ul > li.md-task-list-item > :is(ul, ol) {
+	margin-left: 4ch;
 }
 
 #write ul > li:not(.md-task-list-item)::before,
@@ -989,11 +994,12 @@ tr:nth-child(even) {
 
 .outline-expander:before {
 	content: "\f0da";
+	position: relative;
 	font-family: var(--mono-font-family);
 	/* 禁用连字，取消间隙，修改k,l,f斜体样式 */
 	font-feature-settings: 'calt' 1, 'cv01' 1, 'cv34' 1, 'cv35' 1, 'cv44' 1;
 	font-size: 14px;
-	top: 1px;
+	top: -1px;
 }
 
 .outline-expander:hover:before,
@@ -1084,6 +1090,64 @@ footer {
 
 .md-diagram-panel {
 	margin-top: 8px;
+}
+
+/* Mermaid 流程图与时序图：D2 的 Vanilla nitro cola 配色。 */
+#write [lang="mermaid"] {
+	--diagram-ink: #1e1303;
+	--diagram-muted-ink: #55452f;
+	--diagram-node: #e9dbca;
+	--diagram-label: #faf1e6;
+}
+
+#write [lang="mermaid"] :is(.nodeLabel, .edgeLabel, .node text, .edgeLabel text, text.actor, .messageText),
+#write [lang="mermaid"] :is(text.actor, .messageText) tspan {
+	font-family: var(--mermaid-font-family) !important;
+	font-size: 0.875rem !important; /* 覆盖 Mermaid 写在图内的字号 */
+}
+
+#write [lang="mermaid"] .node.default > :is(rect, polygon, circle, ellipse, path),
+#write [lang="mermaid"] rect.actor {
+	fill: var(--diagram-node);
+	stroke: var(--diagram-ink);
+	stroke-width: 1.5px;
+}
+
+#write [lang="mermaid"] .node.default .nodeLabel,
+#write [lang="mermaid"] .node.default .label text,
+#write [lang="mermaid"] text.actor,
+#write [lang="mermaid"] text.actor tspan {
+	color: var(--diagram-ink);
+	fill: var(--diagram-ink);
+}
+
+#write [lang="mermaid"] :is(.flowchart-link, .messageLine0, .messageLine1) {
+	stroke: var(--diagram-ink);
+}
+
+#write [lang="mermaid"] :is(marker[id$="pointEnd"], marker[id$="pointStart"], #arrowhead, #arrowend) path {
+	fill: var(--diagram-ink);
+	stroke: var(--diagram-ink);
+}
+
+#write [lang="mermaid"] .edgeLabel rect {
+	fill: var(--diagram-label);
+}
+
+#write [lang="mermaid"] :is(.edgeLabel, .edgeLabel p, .labelBkg) {
+	color: var(--diagram-muted-ink);
+	background-color: var(--diagram-label);
+}
+
+#write [lang="mermaid"] .actor-line {
+	stroke: var(--diagram-muted-ink);
+	stroke-width: 1.5px;
+	stroke-dasharray: 7 5;
+}
+
+#write [lang="mermaid"] .messageText {
+	fill: var(--diagram-muted-ink);
+	font-style: italic;
 }
 
 .md-task-list-item>input {

@@ -223,10 +223,6 @@ ol {
 	padding-left: 4ch;
 }
 
-#write ul > li.md-task-list-item > :is(ul, ol) {
-	margin-left: 4ch;
-}
-
 #write ul > li:not(.md-task-list-item)::before,
 #write ol > li::before {
 	position: absolute;
@@ -584,13 +580,12 @@ tr:nth-child(even) {
 	background: #e8e7e7;
 }
 
-.task-list {
-	padding-left: 1rem;
+#write li.md-task-list-item {
+	padding-left: 4ch;
 }
 
-.md-task-list-item {
-	padding-left: 1.5rem;
-	list-style-type: none;
+#write ol > li.md-task-list-item::before {
+	content: none;
 }
 
 .md-task-list-item>input:before {
@@ -1151,8 +1146,9 @@ footer {
 }
 
 .md-task-list-item>input {
-	margin-left: -1.7em;
-	margin-top: calc(1rem - 12px);
+	left: auto;
+	margin-left: -1.5rem;
+	margin-top: calc(1rem - 15px);
 	-webkit-appearance: button;
 }
 
